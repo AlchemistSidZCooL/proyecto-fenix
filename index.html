@@ -614,8 +614,8 @@
                     <img src="assets/6f6b6d1cb62a579d9a68f908bf7f836f.jpg" alt="Ilustración" style="width: 100%; height: 100%; object-fit: cover;">
                 </div>
                 
-                <div class="portfolio-item" onclick="openModal('Producción Audiovisual', 'Videos promocionales, grabación en set, y edición de reels dinámicos para redes sociales. (Archivos de video pendientes de vinculación local).', '')">
-                    <i class="fa-solid fa-video fa-2x" style="color: var(--primary-orange);"></i>
+                <div class="portfolio-item" onclick="openModal('Producción Audiovisual', 'Videos promocionales, grabación en set, y edición de reels dinámicos para redes sociales.', 'assets/a91d5350052723a9436cc49273cbdace.mp4', true)">
+                    <video src="assets/a91d5350052723a9436cc49273cbdace.mp4" autoplay loop muted style="width: 100%; height: 100%; object-fit: cover;"></video>
                 </div>
                 
                 <div class="portfolio-item" onclick="openModal('Producción Musical', 'Jingles publicitarios, mezcla, masterización y diseño sonoro para artistas independientes. (Muestras de audio pendientes de vinculación local).', '')">
@@ -717,6 +717,10 @@
         <div class="modal-content">
             <span class="close-btn" onclick="closeModal()">&times;</span>
             <img id="modalImg" src="" alt="Project Image" style="width: 100%; border-radius: 8px; display: none; margin-bottom: 20px;">
+            <video id="modalVid" controls style="width: 100%; border-radius: 8px; display: none; margin-bottom: 20px;">
+                <source src="" type="video/mp4">
+                Tu navegador no soporta la etiqueta de video.
+            </video>
             <h2 id="modalTitle" style="color: var(--primary-orange); margin-bottom: 10px; font-family: 'Playfair Display', serif;">Título del Proyecto</h2>
             <p id="modalDesc" style="color: var(--text-muted);">Descripción...</p>
         </div>
@@ -739,16 +743,30 @@
         }
 
         // Lógica del sistema de Modales para Portafolio (Retención en página)
-        function openModal(title, desc, imgSrc) {
+        function openModal(title, desc, mediaSrc, isVideo = false) {
             document.getElementById('modalTitle').innerText = title;
             document.getElementById('modalDesc').innerText = desc;
             
             const imgElement = document.getElementById('modalImg');
-            if (imgSrc && imgSrc !== '') {
-                imgElement.src = imgSrc;
-                imgElement.style.display = 'block';
+            const vidElement = document.getElementById('modalVid');
+            
+            if (mediaSrc && mediaSrc !== '') {
+                if (isVideo) {
+                    imgElement.style.display = 'none';
+                    vidElement.src = mediaSrc;
+                    vidElement.style.display = 'block';
+                    vidElement.play();
+                } else {
+                    vidElement.style.display = 'none';
+                    vidElement.pause();
+                    vidElement.src = "";
+                    imgElement.src = mediaSrc;
+                    imgElement.style.display = 'block';
+                }
             } else {
                 imgElement.style.display = 'none';
+                vidElement.style.display = 'none';
+                vidElement.pause();
             }
             
             document.getElementById('portfolioModal').style.display = 'block';
@@ -756,6 +774,9 @@
 
         function closeModal() {
             document.getElementById('portfolioModal').style.display = 'none';
+            const vidElement = document.getElementById('modalVid');
+            vidElement.pause();
+            vidElement.src = "";
         }
         
         // Cerrar al hacer clic fuera del contenido del modal
