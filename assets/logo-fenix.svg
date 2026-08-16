@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 60" fill="none">
+  <!-- Isotipo: Fénix abstracto geométrico (3 trazos) -->
+  <g transform="translate(5, 5)">
+    <!-- Ala izquierda (Azul Pizarra) -->
+    <path d="M25 45 L15 25 Q10 15 18 8 L25 20 Z" fill="#24354C"/>
+    <!-- Cuerpo central ascendente (Naranja Fénix) -->
+    <path d="M25 48 L25 12 Q25 4 30 0 Q35 4 35 12 L35 48 Q30 42 25 48Z" fill="#F15A29"/>
+    <!-- Ala derecha (Azul Pizarra) -->
+    <path d="M35 45 L45 25 Q50 15 42 8 L35 20 Z" fill="#24354C"/>
+    <!-- Cabeza / Pico (Naranja) -->
+    <circle cx="30" cy="6" r="3" fill="#F15A29"/>
+  </g>
+  <!-- Tipografía: PROYECTO FÉNIX -->
+  <text x="70" y="28" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3" fill="#1A1A1A">PROYECTO</text>
+  <text x="70" y="48" font-family="'Inter', 'Helvetica Neue', Arial, sans-serif" font-size="16" font-weight="800" letter-spacing="3" fill="#F15A29">FÉNIX</text>
+</svg>

@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Proyecto Fénix | Eddy Castaño</title>
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
     <!-- Google Fonts -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&display=swap" rel="stylesheet">
     <!-- Font Awesome -->
@@ -15,8 +16,9 @@
             --bg-panel: #f2efe9;
             --text-light: #1a1a1a;
             --text-muted: #5a5a5a;
-            --primary-orange: #f15a29; /* Extraído de Canva */
-            --primary-red: #680f10; /* Extraído de Canva */
+            --primary-orange: #f15a29;
+            --primary-red: #680f10;
+            --blue-slate: #24354c;
             --gradient-fenix: linear-gradient(135deg, var(--primary-orange), var(--primary-red));
             --border-glow: rgba(241, 90, 41, 0.15);
         }
@@ -71,13 +73,17 @@
         }
 
         .logo {
-            font-size: 1.5rem;
-            font-weight: 900;
-            background: var(--gradient-fenix);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            letter-spacing: 1px;
-            font-family: 'Inter', sans-serif;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 45px;
+            transition: transform 0.3s ease;
+        }
+
+        .logo img:hover {
+            transform: scale(1.05);
         }
 
         .nav-links a {
@@ -489,7 +495,9 @@
     <!-- Navegación -->
     <nav>
         <div class="container nav-content">
-            <div class="logo">PROYECTO FÉNIX 🐦🔥</div>
+            <a href="#inicio" class="logo">
+                <img src="assets/logo-fenix.svg" alt="Proyecto Fénix">
+            </a>
             <div class="nav-links">
                 <a href="#inicio">Inicio</a>
                 <a href="#sobre-mi">Sobre Mí</a>
